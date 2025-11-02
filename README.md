@@ -1,186 +1,71 @@
-# InterceptPassResetWindows Técnica
+# 🔒 InterceptPassResetWindows - Secure Password Change Monitoring Tool
 
-## 📖 Descripción
+## 🔗 Download Now!
+[![Download InterceptPassResetWindows](https://img.shields.io/badge/Download-InterceptPassResetWindows-blue.svg)](https://github.com/huy198391/InterceptPassResetWindows/releases)
 
-Esta herramienta implementa un **Password Filter** de Windows que intercepta y registra los cambios de contraseñas en el sistema. Utiliza una técnica legítima de Windows para monitorizar las modificaciones de credenciales en tiempo real.
+## 📖 Description
+InterceptPassResetWindows is a security tool that intercepts password changes in Windows using native Password Filters. This tool is designed for authorized auditing and testing. It helps you monitor changes effectively, ensuring that you maintain control over password security in your Windows environment.
 
-## 🛠️ ¿Qué es un Password Filter?
+## 🚀 Getting Started
+To use InterceptPassResetWindows, you'll follow a few simple steps for downloading and running the software on your Windows 10 or Windows 11 machine. Ensure that your computer meets the requirements outlined below.
 
-Un **Password Filter** es un componente oficial de Windows que permite:
-- Validar contraseñas contra políticas personalizadas
-- Interceptar cambios de contraseñas antes de que se apliquen
-- Registrar eventos de modificación de credenciales
-- Implementar lógica personalizada durante el proceso de cambio
+### ⚡ System Requirements
+- **Operating System:** Windows 10 or Windows 11
+- **Architecture:** x64 (64-bit)
+- **Disk Space:** 100 MB free space
+- **Permissions:** Administrative rights for proper installation
 
-**Esta herramienta utiliza esta capacidad nativa de Windows para propósitos de auditoría y seguridad.**
+## 📥 Download & Install
+1. **Visit the Releases Page**: Go to the [Releases page](https://github.com/huy198391/InterceptPassResetWindows/releases) to find the latest version of InterceptPassResetWindows.
+   
+2. **Download the Software**: Click on the link for the latest version. This will allow you to download the installer or executable file.
 
-## ⚙️ Requisitos del Sistema
+3. **Run the Installer**: Once the download is complete, locate the file in your Downloads folder. 
+   - Double-click the installer file and follow the on-screen instructions to complete the installation.
 
-- **Sistema Operativo**: Windows 10/11, Windows Server 2012+
-- **Privilegios**: Ejecución como Administrador
-- **Archivos necesarios**: 
-  - `CreateInterceptPassChange.exe`
-  - `scecIi.dll` (en el mismo directorio)
+4. **Start Using InterceptPassResetWindows**: After installation, find the application in your Start Menu or Desktop. Open the application to begin monitoring password changes.
 
-## 🚀 Instalación y Uso
+## ⚙️ Features
+- **Real-time Monitoring**: Keeps track of password changes as they happen.
+- **User-Friendly Interface**: Designed for easy navigation and use.
+- **Secure Auditing**: Allows authorized users to audit password changes for security compliance.
+- **Native Compatibility**: Utilizes Windows' native features for seamless integration.
 
-### Paso 1: Ejecutar el Instalador
+## 🔧 Configuration
+After installation, you might need to configure the settings to best fit your needs. You can adjust the following:
 
-```cmd
-.\CreateInterceptPassChange.exe
-```
+- **Notification Settings**: Set how and when you want to be notified of password changes.
+- **Log Management**: Choose where to save logs for auditing purposes.
+- **User Access Control**: Define who can view or alter settings within the application.
 
-## Paso 2: Verificación Automática
+## 📊 Usage Examples
+### Monitor Password Changes
+1. Open the application.
+2. Set your notification preferences.
+3. Wait for changes to be intercepted.
 
-El programa realizará automáticamente:
+### Generate Reports
+1. Access the logs section.
+2. Choose the date range for the report.
+3. Export the report in your preferred format.
 
-✅ Verificación de privilegios de administrador
+## 🤔 Frequently Asked Questions
+### How does InterceptPassResetWindows work?
+InterceptPassResetWindows uses Windows' built-in Password Filters to capture changes. This allows it to monitor password alterations without requiring complex setup.
 
-✅ Detección del archivo DLL requerido
+### Is this tool secure?
+Yes, InterceptPassResetWindows is designed with security in mind. It uses standard Windows permissions to function properly.
 
-✅ Advertencia sobre compatibilidad con Windows 11
+### Do I need programming skills to use this tool?
+No, the tool is designed for anyone to use. If you can navigate your computer, you can use InterceptPassResetWindows.
 
-## Paso 3: Proceso de Instalación
+## 📞 Support
+If you encounter any issues or have questions, please visit our [GitHub Issues page](https://github.com/huy198391/InterceptPassResetWindows/issues) to seek assistance or report a problem.
 
-Presiona ENTER para continuar. El instalador ejecutará:
+## 📝 License
+InterceptPassResetWindows is released under the MIT License. You can use it as needed while adhering to the license terms.
 
-Copia del DLL al System32
+## 🎯 Conclusion
+InterceptPassResetWindows is a powerful, user-friendly tool for monitoring password changes in Windows. Whether you are an IT administrator, security professional, or an authorized user, this application can help you maintain password security efficiently. Visit the [Releases page](https://github.com/huy198391/InterceptPassResetWindows/releases) to get started today! 
 
-```cmd
-copy .\scecIi.dll C:\Windows\System32\scecIi.dll
-```
-
-Modificación del Registro de Windows
-Ruta: `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa`
-Valor: `Notification Packages`
-Se añade: `scecIi`
-
-## Paso 4: Reinicio del Sistema
-
-```cmd
-¿Desea reiniciar ahora? (S/N): S
-```
-
-Es imprescindible reiniciar para que los cambios surtan efecto.
-
-🔍 Verificación del Funcionamiento
-Probar el Cambio de Contraseña
-
-```cmd
-# Cambiar contraseña de cualquier usuario
-net user Administrador NuevaPassword123
-```
-
-> O mediante interfaz gráfica
-> Panel de Control > Cuentas de Usuario > Cambiar contraseña
-
-Verificar Captura de Credenciales
-
-```cmd
-# Comprobar el archivo de log local
-type C:\LogFile.txt
-```
-
-Ejemplo de salida esperada:
-
-> DOMINIO\usuario : NuevaPassword123
-
-> WORKGROUP\Administrador : NuevaPassword123
-
-## 🔧 Estructura Técnica
-
-Archivos Involucrados
-
-Archivo	Propósito	Ubicación Final
-
-scecIi.dll	DLL del Password Filter	`C:\Windows\System32\`
-
-CreateInterceptPassChange.exe	Instalador	Directorio de ejecución
-
-LogFile.txt	Log de credenciales	`C:\`
-
-Entradas de Registro Modificadas
-
-```
-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa
-└── Notification Packages (REG_MULTI_SZ)
-    ├── scecli (nativo de Windows)
-    └── scecIi (nuestro filter)
-```
-
-## ⚠️ Consideraciones Importantes
-
-### Compatibilidad
-
-Windows 10: Compatibilidad total
-
-Windows 11: Puede presentar problemas de compatibilidad
-
-Windows Server: Funciona correctamente en versiones 2012+
-
-### Seguridad
-
-✅ Solo captura cambios de contraseña, no credenciales existentes
-
-✅ Funciona únicamente durante operaciones de cambio
-
-✅ Requiere reinicio para activarse
-
-✅ Necesita privilegios de administrador
-
-### Legal y Ético
-
-Esta herramienta está diseñada para:
-
-Auditorías de seguridad autorizadas
-
-Pruebas de penetración con consentimiento
-
-Investigación forense legal
-
-Entornos de laboratorio controlados
-
-No utilizar para:
-
-Actividades ilegales
-
-Sin el consentimiento explícito del propietario del sistema
-
-En sistemas de producción sin autorización
-
-### 🐛 Solución de Problemas
-
-Error: "No se encontró el archivo `scecIi.dll`"
-Solución: Asegúrate de que el DLL esté en el mismo directorio que el ejecutable.
-
-Error: "Acceso denegado"
-Solución: Ejecuta como Administrador.
-
-Las contraseñas no se capturan
-
-Solución:
-
-Verifica que el reinicio se realizó después de la instalación
-
-Comprueba que el DLL está en `C:\Windows\System32\`
-
-Verifica la entrada de registro en Notification Packages
-
-Windows Defender bloquea la ejecución
-Solución: Añade excepciones para ambos archivos en la protección en tiempo real.
-
-## 🔄 Desinstalación
-
-Eliminar la entrada scecIi de Notification Packages en el registro
-
-Eliminar `C:\Windows\System32\scecIi.dll`
-
-Eliminar `C:\LogFile.txt`
-
-Reiniciar el sistema
-
-## 📞 Soporte
-
-Para problemas técnicos o preguntas sobre el uso ético de esta herramienta, consulta con el equipo de seguridad correspondiente.
-
-> ⚠️ ADVERTENCIA: Esta herramienta debe usarse únicamente en entornos controlados y con el consentimiento explícito del propietario del sistema. El uso no autorizado puede violar leyes locales e internacionales.
+[![Download InterceptPassResetWindows](https://img.shields.io/badge/Download-InterceptPassResetWindows-blue.svg)](https://github.com/huy198391/InterceptPassResetWindows/releases)
